@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exemplo de array em javascript</title>
+
+      <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: aliceblue;
+            padding: 30px; /*espaçamento interno da pagina*/
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        #resultado {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 350px;
+            margin: 20px auto;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+
+<body>
+  
+    <h1>exemplo de array em javascript</h1>
+
+    <div id="resultado"></div>
+
+    <div style="text-align: center;"</div>
+        <button onclick="mostrarfrutas()">Mostrar Frutas</button>
+        <button onclick="adicionarfrutas()">Adicionar Frutas</button>
+        <button onclick="removerultima()">Remover ultima fruta</button>
+    </div>
+
+    <script>
+         
+         //criacao do array vazio chamado "frutas"
+         //um array é uma estrutura que armazena varios valores em uma unica variavel
+
+         let frutas = [];
+
+         //funcao para mostrar as frutas
+         function mostrarfrutas() {
+
+            //captura a div de resultado
+            let resultadoDiv = document.getElementById("resultado");
+
+            //verifica se o array esta vazio
+            if (frutas.length === 0) {
+
+                //se estiver vazio, mostra mensagem
+                resultadoDiv.innerHTML = `
+                <strong>array completo:</strong> [] <br>
+                <strong>quantidade de frutas:</strong> 0 <br>
+                <em>o array esta vazio.</em>
+                `;
+
+            } else {
+                //caso o array tenha elementos
+                //frutas.join(", ")transforma o array em texto separado por virgula
+                resultadoDiv.innerHTML = `
+                    <strong>array completo:</strong> [${frutas.join(", ")}] <br>
+                    <strong>quantidade de frutas:</strong> ${frutas.length} <br>
+                `;
+
+        }
+    }
+
+        //funcao para adicionar frutas
+        function adicionarfrutas() {
+            let novaFruta = prompt("Digite o nome da nova fruta:");
+
+            //erifica se o usuario digitou algo
+            if (novaFruta) {
+
+                //push() adiciona um novo elemento ao final do array
+                frutas.push(novaFruta);
+
+                //atualiza a exibicao das frutas
+                mostrarfrutas();
+            }
+        }
+
+        //funcao para remover a ultima fruta
+        function removerultima() {
+
+            if (frutas.length > 0) {
+
+                //pop() remove o ultimo elemento do array
+                frutas.pop();
+
+            } else {
+                //se estive vazio, mostra alerta
+                alert("o array ja esta vazio!");
+            }
+
+            //atualiza a exibicao das frutas
+            mostrarfrutas();
+        }
+
+        //ao carregar a pagina, mostra as frutas (que estao vazias no inicio)
+        mostrarfrutas();
+
+    </script>
+</body>
+</html>
